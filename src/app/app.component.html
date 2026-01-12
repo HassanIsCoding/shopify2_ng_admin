@@ -1,0 +1,100 @@
+
+
+ 
+<div class="basic-container" *ngIf="true" >
+
+  <!-- mat-toolbar -->
+  <mat-toolbar color="accent" class="example-toolbar">
+
+    <!-- Menu-Icon inside Tool Bar-->
+    <button mat-icon-button (click)="drawer.toggle()"> <mat-icon> menu </mat-icon> </button>
+    <h6 class="example-app-name">Tool Bar</h6>
+    <span></span>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="example-container" style="min-height:500px;" >
+    
+    <mat-sidenav #drawer mode="side" opened style="height: 300px; background-color: antiquewhite;" fixedTopGap="100000" >
+      <!-- Testing Git chanages 1 -->
+           <!--looping over Level-1 Items -->
+        <div>
+            <span *ngFor="let item of navItems">
+              <!-- Handle branch node buttons here -->
+              <!-- -->
+              <div  class="col-xs-6 col-md-4 col-lg-2 "  style="margin: 5px;">
+              <span *ngIf="item.children && item.children.length > 0">
+                <span>
+                  <button mat-raised-button color="primary" [matMenuTriggerFor]="menu.childMenu">
+                    <!-- displayName -->
+                    {{item.displayName}}
+                    <!-- Expand-Icon -->
+                    <mat-icon>expand_more</mat-icon>
+                  </button>
+                </span>
+
+                <!-- Recursive-Loop -->
+                <app-menu-item #menu [items]="item.children"></app-menu-item>
+              </span>
+              <!-- Leaf node | The last node without Expand-Icon or recursive -->
+              <span *ngIf="!item.children || item.children.length === 0">
+                <button mat-raised-button color="primary" routerLink="item.route">
+                  {{item.displayName}}
+                </button>
+              </span>
+            </div>
+            </span>
+        </div>
+
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <p>mat-sidenav-content</p>
+      <!-- drawer.toggle() works on the following #drawer -->
+      <!-- <mat-sidenav #drawer mode="side" opened>  -->
+      <button type="button" mat-button (click)="drawer.toggle()">
+        <mat-icon> menu </mat-icon>
+      </button>
+
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+ 
+</div>
+
+<div *ngIf="false">
+<button mat-icon-button [matMenuTriggerFor]="matMenu" aria-label="Example icon-button with a menu">
+  <mat-icon>more_vert</mat-icon>
+</button>
+<mat-menu #matMenu="matMenu">
+    
+      <span *ngFor="let item of navItems"  >
+        <!-- Handle branch node buttons here -->
+
+        <!-- class="col-lg-2" works here -->
+        <div class="col-lg-2" style="margin: 5px;">
+        <span *ngIf="item.children && item.children.length > 0">
+          <span>
+            <button mat-menu-item mat-raised-button color="primary" [matMenuTriggerFor]="menu.childMenu">
+              {{item.displayName}}
+              <mat-icon>expand_more</mat-icon>
+            </button>
+          </span>
+          
+          <app-menu-item #menu [items]="item.children"></app-menu-item>
+
+          
+        </span>
+        <!-- Leaf node buttons here -->
+        <span *ngIf="!item.children || item.children.length === 0">
+          <button mat-button color="primary" routerLink="item.route">
+            {{item.displayName}}
+          </button>
+        </span>
+      </div>
+      </span>
+     
+ 
+
+</mat-menu>
+</div>
+
