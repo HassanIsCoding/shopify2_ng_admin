@@ -13,10 +13,10 @@
         <!-- Child-Menu-NOdes: Recursive !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
         <app-menu-item #menu [items]="child.children"></app-menu-item>
       </span>
-      <!-- The Last Node with no Children -->
-      <!-- Handle leaf node menu items -->
+      <!-- The Last Node with no Children: Has clickable Router-Link -->
+      <!-- Handling leaf node menu items  -->
       <span *ngIf="!child.children || child.children.length === 0">
-        <button mat-menu-item routerLink="/aaa">
+        <button mat-menu-item routerLink="{{child.displayName}}">
           <mat-icon>{{child.iconName}}</mat-icon>
           <span>{{child.displayName}}</span>
         </button>
